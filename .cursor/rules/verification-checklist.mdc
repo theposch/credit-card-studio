@@ -1,0 +1,161 @@
+---
+description: Mandatory verification checklist - never skip these steps
+alwaysApply: true
+---
+
+# Verification Checklist
+
+## ⚠️ CRITICAL: Always verify before claiming work is complete
+
+This checklist MUST be followed for every change. No exceptions.
+
+## 1. TypeScript Compilation
+```bash
+npm run type-check
+```
+- ✅ Must exit with code 0
+- ✅ No errors in output
+- ❌ NEVER skip this step
+
+## 2. Linting
+```bash
+npm run lint
+```
+- ✅ Must exit with code 0
+- ✅ Max warnings: 0
+- ❌ NEVER ignore lint errors
+
+## 3. Visual Verification (UI Changes)
+
+### For Theme/Styling Changes:
+- ✅ Check dev server running: `ps aux | grep vite`
+- ✅ Verify HMR updated: Check terminal logs
+- ✅ Test ALL interactive components:
+  - Buttons (all variants)
+  - Dropdowns/Select (open and verify colors)
+  - Dialogs/Modals (if applicable)
+  - Inputs/Forms
+  - Hover states
+  - Focus states
+- ✅ Check in actual browser at http://localhost:5173
+- ❌ NEVER assume CSS changes work without testing
+
+### For Portal Components (Dropdown, Select, Dialog):
+- ✅ Verify dark theme applies to portaled content
+- ✅ Check that `dark` class is on `<html>` element
+- ✅ Open dropdown/select to visually confirm dark background
+- ❌ NEVER commit Portal components without visual verification
+
+## 4. Docker Build (Before Deployment)
+```bash
+npm run docker:build
+npm run docker:test
+```
+- ✅ Test stage must pass
+- ✅ Runtime stage must build
+- ❌ NEVER push to main without Docker verification
+
+## 5. Git Workflow
+
+### Before Commit:
+- ✅ Run all checks above
+- ✅ Write descriptive commit message explaining:
+  - PROBLEM (what was broken)
+  - ROOT CAUSE (why it was broken)
+  - SOLUTION (how you fixed it)
+  - VERIFICATION (proof it works)
+
+### Commit Message Format:
+```
+fix: short description
+
+PROBLEM:
+- What was broken
+- Observable symptoms
+
+ROOT CAUSE:
+- Technical reason for the bug
+
+SOLUTION:
+- What you changed
+- Why this fixes it
+
+VERIFICATION:
+✅ Tests pass
+✅ Visual check complete
+✅ TypeScript clean
+```
+
+## 6. Shadcn Component Checklist
+
+When using shadcn components:
+
+- ✅ Verify components installed: `ls src/components/ui/`
+- ✅ Check imports are correct
+- ✅ Verify theme variables are used (not hardcoded colors)
+- ✅ Test Portal components specifically
+- ✅ Check dark mode applies correctly
+- ❌ NEVER mix custom components with shadcn
+- ❌ NEVER hardcode colors - use CSS variables
+
+## 7. Common Mistakes to Avoid
+
+### ❌ NEVER:
+- Skip TypeScript check
+- Assume HMR means it works
+- Commit without testing
+- Use custom components when shadcn exists
+- Hardcode theme colors
+- Forget to test Portal components
+- Skip Docker build before deployment
+- Write vague commit messages
+
+### ✅ ALWAYS:
+- Run full verification before commit
+- Test interactivity (click, hover, focus)
+- Check actual browser output
+- Use proper shadcn components
+- Apply dark theme to html element
+- Write detailed commit messages
+- Think like a senior engineer
+
+## 8. Pre-Commit Checklist
+
+Copy this checklist before every commit:
+
+```
+[ ] npm run type-check → Exit 0
+[ ] npm run lint → Exit 0  
+[ ] Visual check in browser
+[ ] All interactive elements tested
+[ ] Portal components verified (if applicable)
+[ ] Dark theme applied correctly
+[ ] HMR updated successfully
+[ ] Commit message follows format
+[ ] No shortcuts taken
+```
+
+## 9. Red Flags
+
+Stop immediately if you catch yourself:
+- Saying "should work" without testing
+- Skipping verification steps
+- Assuming components work correctly
+- Not opening the browser
+- Committing without full checks
+- Using words like "probably" or "might"
+
+## 10. Senior Engineer Mindset
+
+Ask yourself:
+- Would a senior engineer skip verification?
+- Would this pass code review?
+- Is this production-ready?
+- Have I proven this works?
+- Can I demonstrate this to the user?
+
+If the answer to any question is "no" - keep working.
+
+---
+
+**Remember**: Verification is not optional. Evidence before claims, always.

@@ -1,0 +1,68 @@
+---
+description: Use when encountering any bug, test failure, or unexpected behavior - requires root cause investigation before proposing fixes
+alwaysApply: false
+---
+
+# Systematic Debugging
+
+```
+NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
+```
+
+## The Iron Law
+
+If you haven't completed Phase 1, you cannot propose fixes.
+
+## Phase 1: Root Cause Investigation
+
+**BEFORE attempting ANY fix:**
+
+1. **Read Error Messages Carefully**
+   - Don't skip past errors or warnings
+   - Read stack traces completely
+   - Note line numbers, file paths, error codes
+
+2. **Reproduce Consistently**
+   - Can you trigger it reliably?
+   - What are the exact steps?
+   - If not reproducible → gather more data, don't guess
+
+3. **Check Recent Changes**
+   - Git diff, recent commits
+   - New dependencies, config changes
+   - Environmental differences
+
+4. **Trace Data Flow**
+   - Where does bad value originate?
+   - What called this with bad value?
+   - Keep tracing up until you find the source
+
+## Phase 2: Pattern Analysis
+
+1. Find working examples in same codebase
+2. Compare against references
+3. Identify differences between working and broken
+
+## Phase 3: Hypothesis and Testing
+
+1. Form single hypothesis: "I think X is the root cause because Y"
+2. Make SMALLEST possible change to test
+3. One variable at a time
+4. Didn't work? Form NEW hypothesis, don't add more fixes
+
+## Phase 4: Implementation
+
+1. Create failing test case reproducing the bug
+2. Implement single fix addressing root cause
+3. Verify fix - test passes, no other tests broken
+4. If 3+ fixes failed → question the architecture
+
+## Red Flags - STOP and Follow Process
+
+- "Quick fix for now, investigate later"
+- "Just try changing X and see if it works"
+- "I don't fully understand but this might work"
+- Proposing solutions before tracing data flow
+
+**ALL of these mean: STOP. Return to Phase 1.**
+

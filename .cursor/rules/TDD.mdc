@@ -1,0 +1,70 @@
+---
+alwaysApply: true
+---
+
+---
+description: Use when implementing any feature, bugfix, or code change - enforces test-first development
+alwaysApply: true
+---
+
+# Test-Driven Development (TDD)
+
+```
+NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
+```
+
+## The Iron Law
+
+- Write test first, watch it fail, write minimal code to pass
+- Code before test? Delete it. Start over.
+- RED → GREEN → REFACTOR cycle
+
+## RED - Write Failing Test
+
+Write one minimal test showing what should happen.
+- One behavior per test
+- Clear descriptive name
+- Real code (no mocks unless unavoidable)
+
+## Verify RED - Watch It Fail
+
+**MANDATORY. Never skip.**
+
+Confirm:
+- Test fails (not errors)
+- Failure message is expected
+- Fails because feature missing (not typos)
+
+## GREEN - Minimal Code
+
+Write simplest code to pass the test.
+- Don't add features beyond the test
+- Don't refactor other code
+- Don't "improve" beyond the test
+
+## Verify GREEN - Watch It Pass
+
+**MANDATORY.**
+
+Confirm:
+- Test passes
+- Other tests still pass
+- Output pristine (no errors, warnings)
+
+## REFACTOR - Clean Up
+
+After green only:
+- Remove duplication
+- Improve names
+- Extract helpers
+- Keep tests green. Don't add behavior.
+
+## Red Flags - STOP and Start Over
+
+- Code before test
+- Test after implementation
+- Test passes immediately
+- "I'll test after" or "Tests after achieve same goals"
+- "Too simple to test"
+
+**All of these mean: Delete code. Start over with TDD.**

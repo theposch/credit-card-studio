@@ -1,0 +1,152 @@
+---
+description: Keep documentation lean, current, and accurate - update when architecture changes, never create one-off summaries
+alwaysApply: true
+---
+
+# Living Documentation
+
+## Core Principle
+
+```
+DOCUMENT WHAT EXISTS, NOT WHAT'S PLANNED
+```
+
+Documentation must stay synchronized with the codebase. When code changes significantly, docs change. No fluff, no aspirational features, no one-off summaries.
+
+---
+
+## The Living Docs (Update These)
+
+1. **`docs/PRD.md`** - Product requirements, implementation status, phase completion tracking
+2. **`docs/ARCHITECTURE.md`** - Full system map: file tree, stores, data flows
+3. **`README.md`** - Quick start, tech stack, phase status table
+4. **Domain references** - `ENVIRONMENT_SYSTEM.md`, etc. (only when that domain changes)
+
+---
+
+## Forbidden Docs (Never Create)
+
+- ❌ `CODE_REVIEW_SUMMARY.md` - Code reviews are ephemeral
+- ❌ `CLEARCOAT_FIX.md` - Bug fixes don't need docs
+- ❌ `PHASE_X_COMPLETION_SUMMARY.md` - One-off summaries
+- ❌ `MATERIALS_TEXTURES_REVIEW.md` - Reviews are temporary
+- ❌ `SMART_FILE_SELECTION_UI.md` - Feature docs (belongs in PRD or code comments)
+- ❌ Any doc describing a single bug fix, refactor, or code review
+
+**Rule:** If it describes work that's DONE and won't change again, DON'T create a doc. Update the living docs instead.
+
+---
+
+## Update Triggers
+
+### Trigger 1: New Store Created
+**Update:**
+- `ARCHITECTURE.md` → Add to store list, describe state/actions
+- `PRD.md` Section 9 (State Management) → Add interface
+
+### Trigger 2: Major Component Added
+**Update:**
+- `ARCHITECTURE.md` → Add to file map, update component hierarchy if needed
+
+### Trigger 3: Data Flow Changed
+**Update:**
+- `ARCHITECTURE.md` → Update relevant data flow section
+
+### Trigger 4: Phase Completed
+**Update:**
+- `PRD.md` Section 14 (Implementation Phases) → Mark phase COMPLETE, add completion details
+- `PRD.md` header → Bump version, update status line
+- `README.md` → Update phase status table
+
+### Trigger 5: Architecture Refactor (e.g., store split, render optimization)
+**Update:**
+- `ARCHITECTURE.md` → Document new structure
+- `PRD.md` → Update relevant section (State Management, Material System, etc.)
+
+---
+
+## Style Guide
+
+### What to Document
+- Current file structure and line counts
+- Actual store state and actions (as implemented)
+- Real data flows (step-by-step, with actual function names)
+- Actual component hierarchy (what exists now)
+
+### What NOT to Document
+- Future features ("will add...", "planned...")
+- Aspirational architecture ("should have...", "could use...")
+- Bug fix rationale (just fix it, update tests, move on)
+- Completion summaries (update phase status in PRD instead)
+- Historical decisions (unless critical for maintenance)
+
+### Writing Style
+- **Concise:** Shortest accurate description wins
+- **Concrete:** Use actual filenames, function names, line numbers
+- **Current:** Describe what IS, not what WAS or WILL BE
+- **Scannable:** Tables, bullets, code blocks - no prose paragraphs
+
+---
+
+## Update Checklist Per Trigger
+
+### New Store
+```
+[ ] ARCHITECTURE.md → Store Architecture section
+[ ] PRD.md Section 9 → Add store interface
+[ ] Git commit mentions doc updates
+```
+
+### Phase Complete
+```
+[ ] PRD.md header → Version bump, status update
+[ ] PRD.md Section 14 → Mark phase COMPLETE with details
+[ ] README.md → Update phase status table
+[ ] Delete any temp docs created during phase
+[ ] Git commit: "docs: update PRD and README for Phase X completion"
+```
+
+### Architecture Change
+```
+[ ] ARCHITECTURE.md → Update affected sections
+[ ] PRD.md → Update affected sections (State Management, Material System, etc.)
+[ ] README.md → Update if user-facing impact
+[ ] Git commit mentions doc updates
+```
+
+---
+
+## Examples
+
+### ✅ GOOD: Lean, current update
+When store split happened:
+- Updated `ARCHITECTURE.md` with new 3-store structure
+- Updated `PRD.md` Section 9 with slice pattern
+- Deleted `MATERIALS_TEXTURES_REVIEW.md` (one-off review)
+- Done in same commit as code changes
+
+### ❌ BAD: Fluff doc
+Created `CLEARCOAT_REFACTOR.md` to explain clearcoat moved from texture to material:
+- This is a one-off explanation
+- Belongs in git commit message, not a doc
+- Will never be read again after merge
+- Creates doc debt
+
+---
+
+## When User Asks for Documentation
+
+1. **Determine scope:**
+   - Single feature/bug? → No doc, just code comments + git message
+   - Phase complete? → Update PRD + README
+   - Architecture change? → Update ARCHITECTURE.md + PRD
+
+2. **Resist the urge to create new docs:**
+   - Ask: "Does this fit in PRD/ARCHITECTURE/README?"
+   - If yes: Update existing
+   - If no: Question whether it's needed at all
+
+3. **Delete obsolete docs immediately:**
+   - After phase completes, delete all phase summaries
+   - After bug fixed, delete any fix write-ups
+   - After review done, delete review docs
